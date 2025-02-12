@@ -2,19 +2,17 @@
 <project version="4">
   <component name="ArtifactsWorkspaceSettings">
     <artifacts-to-build>
-      <artifact name="managerSSO:jar" />
+      <artifact name="EXTERNAL_PHONE_AUTH-1.0.0" />
     </artifacts-to-build>
   </component>
   <component name="AutoImportSettings">
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c5a6c4e-167f-495d-9284-f6bd893cbe8f" name="更改" comment="新疆电信短信验证码">
-      <change afterPath="$PROJECT_DIR$/lib/fastjson-1.2.83.jar" afterDir="false" />
+    <list default="true" id="6c5a6c4e-167f-495d-9284-f6bd893cbe8f" name="更改" comment="甘肃电信短信认证">
+      <change beforePath="$PROJECT_DIR$/.idea/artifacts/managerSSO_jar.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ClientPHONELoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ClientPHONELoginServiceImpl.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ConstantV.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ConstantV.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/ssoLogin.properties" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/ssoLogin.properties" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -46,8 +44,8 @@
               <option name="branches">
                 <list>
                   <RecentBranch>
-                    <option name="branchName" value="客户端-甘肃电信" />
-                    <option name="lastUsedInstant" value="1735784336" />
+                    <option name="branchName" value="客户端-甘肃电信短信认证" />
+                    <option name="lastUsedInstant" value="1736127634" />
                   </RecentBranch>
                   <RecentBranch>
                     <option name="branchName" value="客户端-新疆电信短信验证码" />
@@ -66,10 +64,10 @@
       </RecentBranches>
     </option>
   </component>
-  <component name="KubernetesApiPersistence"><![CDATA[{}]]></component>
-  <component name="KubernetesApiProvider"><![CDATA[{
-  "isMigrated": true
-}]]></component>
+  <component name="KubernetesApiPersistence">{}</component>
+  <component name="KubernetesApiProvider">{
+  &quot;isMigrated&quot;: true
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -80,31 +78,31 @@
   <component name="ProjectViewState">
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.ClientManagerPhoneLoginServiceImpl.executor": "Run",
-    "Application.ClientPHONELoginServiceImpl.executor": "Run",
-    "Application.ConstantV.executor": "Run",
-    "Application.aa.executor": "Run",
-    "Application.com.eetrust.sdms.clientinterface.aa.executor": "Run",
-    "Application.com.eetrust.sdms.clientinterface.phone.service.impl.aa.executor": "Run",
-    "RunOnceActivity.OpenProjectViewOnStart": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "SHARE_PROJECT_CONFIGURATION_FILES": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "D:/place/managerPhone/lib",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "project.structure.last.edited": "Artifacts",
-    "project.structure.proportion": "0.15",
-    "project.structure.side.proportion": "0.2",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.ClientManagerPhoneLoginServiceImpl.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ClientPHONELoginServiceImpl.executor&quot;: &quot;Run&quot;,
+    &quot;Application.ConstantV.executor&quot;: &quot;Run&quot;,
+    &quot;Application.aa.executor&quot;: &quot;Run&quot;,
+    &quot;Application.com.eetrust.sdms.clientinterface.aa.executor&quot;: &quot;Run&quot;,
+    &quot;Application.com.eetrust.sdms.clientinterface.phone.service.impl.aa.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.OpenProjectViewOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/place/managerPhone/lib&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Artifacts&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="D:\place\managerPhone\lib" />
@@ -121,7 +119,7 @@
       <recent name="com.eetrust.sdms.clientinterface.phone.service" />
     </key>
   </component>
-  <component name="RunManager" selected="Application.ConstantV">
+  <component name="RunManager" selected="Application.com.eetrust.sdms.clientinterface.phone.service.impl.aa">
     <configuration name="ClientManagerPhoneLoginServiceImpl" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.eetrust.sdms.clientinterface.manager.service.impl.ClientManagerPhoneLoginServiceImpl" />
       <module name="managerSSO" />
@@ -280,9 +278,9 @@
     </configuration>
     <recent_temporary>
       <list>
-        <item itemvalue="Application.ConstantV" />
-        <item itemvalue="Application.ClientPHONELoginServiceImpl" />
         <item itemvalue="Application.com.eetrust.sdms.clientinterface.phone.service.impl.aa" />
+        <item itemvalue="Application.ClientPHONELoginServiceImpl" />
+        <item itemvalue="Application.ConstantV" />
         <item itemvalue="Application.com.eetrust.sdms.clientinterface.aa" />
         <item itemvalue="Application.ClientManagerPhoneLoginServiceImpl" />
       </list>
@@ -291,8 +289,8 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-9f38398b9061-18abd8497189-intellij.indexing.shared.core-IU-241.14494.240" />
-        <option value="bundled-js-predefined-1d06a55b98c1-74d2a5396914-JavaScript-IU-241.14494.240" />
+        <option value="bundled-jdk-9823dce3aa75-b114ca120d71-intellij.indexing.shared.core-IU-242.20224.419" />
+        <option value="bundled-js-predefined-d6986cc7102b-410509235cf1-JavaScript-IU-242.20224.419" />
       </set>
     </attachedChunks>
   </component>
@@ -316,6 +314,19 @@
       <workItem from="1718180388765" duration="5852000" />
       <workItem from="1718328018076" duration="2066000" />
       <workItem from="1721273345217" duration="8216000" />
+      <workItem from="1735871017972" duration="14971000" />
+      <workItem from="1736126186790" duration="2261000" />
+      <workItem from="1736322997730" duration="73000" />
+      <workItem from="1736498302285" duration="750000" />
+      <workItem from="1736500602098" duration="627000" />
+      <workItem from="1736732334065" duration="4218000" />
+      <workItem from="1736747050964" duration="8000" />
+      <workItem from="1737021693544" duration="702000" />
+      <workItem from="1737081797376" duration="57000" />
+      <workItem from="1737354182968" duration="26000" />
+      <workItem from="1737354247498" duration="13000" />
+      <workItem from="1737440054157" duration="9000" />
+      <workItem from="1739328632318" duration="196000" />
     </task>
     <task id="LOCAL-00001" summary="商密定制包初始版">
       <option name="closed" value="true" />
@@ -357,7 +368,15 @@
       <option name="project" value="LOCAL" />
       <updated>1721371011065</updated>
     </task>
-    <option name="localTasksCounter" value="6" />
+    <task id="LOCAL-00006" summary="甘肃电信短信认证">
+      <option name="closed" value="true" />
+      <created>1735953938294</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1735953938294</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -368,7 +387,19 @@
       <map>
         <entry key="MAIN">
           <value>
-            <State />
+            <State>
+              <option name="FILTERS">
+                <map>
+                  <entry key="branch">
+                    <value>
+                      <list>
+                        <option value="后台-数智短信登录" />
+                      </list>
+                    </value>
+                  </entry>
+                </map>
+              </option>
+            </State>
           </value>
         </entry>
       </map>
@@ -377,6 +408,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="商密定制包初始版" />
     <MESSAGE value="新疆电信短信验证码" />
-    <option name="LAST_COMMIT_MESSAGE" value="新疆电信短信验证码" />
+    <MESSAGE value="甘肃电信短信认证" />
+    <option name="LAST_COMMIT_MESSAGE" value="甘肃电信短信认证" />
   </component>
 </project>

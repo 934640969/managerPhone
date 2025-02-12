@@ -48,8 +48,11 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 		body.put("endDate","");
 		body.put("flowCode",ConstantV.businessId+"_"+DateUtil.format(new Date(), "yyyyMMddHHmmss"));
 		body.put("latnId",ConstantV.latnId);
-		body.put("params","");
-		body.put("sentContent",msg);
+		JSONObject params = new JSONObject();
+		params.put("username",phone);
+		params.put("code",randomNumber);
+		body.put("params",params);
+		body.put("sentContent","");
 		body.put("toTel",phone);
 		BODY.add(body);
 		JSONObject SSO = new JSONObject();
@@ -74,4 +77,5 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 	public String auth(HttpServletRequest request, HttpServletResponse response) throws RuntimeException {
 		return "";
 	}
+
 }
