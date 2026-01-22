@@ -1,13 +1,11 @@
 package com.eetrust.sdms.clientinterface.phone.service.impl;
 
-import cn.hutool.core.codec.Base64;
-import cn.hutool.core.date.DateUtil;
+import cn.hutool.core.lang.UUID;
 import cn.hutool.http.HttpUtil;
 import com.eetrust.sdms.clientinterface.phone.service.IClientPHONELoginService;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
@@ -23,7 +21,7 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 	private static final Logger log = Logger.getLogger(ClientPHONELoginServiceImpl.class);
 
 	public String ticket(HttpServletRequest request, HttpServletResponse response) throws RuntimeException {
-		log.info("外置jar认证>>>>>>>>>>>>>>>>>>>>>");
+		log.info("宁夏电信客户端短信认证>>>>>>>>>>>>>>>>>>>>>");
 		String phone = (String) request.getAttribute("loginName");
 		log.info("phone>>>>>>>"+phone);
 		Random random = new Random();
@@ -35,42 +33,50 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 		}
 		// 生成的随机数
 		String randomNumber = sb.toString();
-		String msg="【新疆电信商密安全系统】您的验证码："+randomNumber+"（有效期为3分钟），发送参考时间为"+ DateUtil.format(new Date(), "yyyy-MM-dd HH:mm:ss") +"。如非本人操作，请忽略本短信!";
+		String msg="您好，宁夏电信商密文档安全登录验证码为：{"+randomNumber+"}，3分钟内有效！";
 		log.info("msg>>>>>>>>>>>>>>"+msg);
-		String content= Base64.encode(msg, "UTF-8");
-		String xml="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:cxf=\"http://cxf.server.uccp.ztesoft.com/\"><soapenv:Header/>" +
+
+		String xml="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:intf=\"http://intf.smpin.tydic.com\" " +
+				"xmlns:vo=\"http://vo.intf.smpin.tydic.com\">" +
+				"<soapenv:Header/>" +
 				"<soapenv:Body>" +
-				"<cxf:send>" +
-				"<itData>" +
-				"<![CDATA[<?xml version=\"1.0\" encoding=\"UTF-8\"?>" +
-				"<request>" +
-				"<X-APP-ID>"+ ConstantV.id+"</X-APP-ID>" +
-				"<X-APP-KEY>"+ ConstantV.key+"</X-APP-KEY>" +
-				"<account>"+ ConstantV.account+"</account>" +
-				"<password>"+ConstantV.password+"</password>" +
-				"<tplInstId>"+ConstantV.tplInstId+"</tplInstId>" +
-				"<interfaceType>001</interfaceType>" +
-				"<businessType>001</businessType>" +
-				"<needReport>1</needReport>" +
-				"<msgFormat>15</msgFormat>" +
-				"<srcTermId>"+ConstantV.sendPhone+"</srcTermId>" +
-				"<destTermId>"+phone+"</destTermId>" +
-				"<msgContent>"+content+"</msgContent>" +
-				"</request>]]>" +
-				"</itData>" +
-				"</cxf:send>" +
-				"</soapenv:Body>" +
-				"</soapenv:Envelope>";
-		log.info("xml>>>>>>>>>>>>>>>>>>>>"+xml);
+				"<intf:BillInfo>" +
+				"<intf:UserVo>" +
+				"<vo:userName>"+ConstantV.userName+"</vo:userName>" +
+				"<vo:passWord>"+ConstantV.passWord+"</vo:passWord>" +
+				"<vo:sysCode>"+ConstantV.sysCode+"</vo:sysCode>" +
+				"<vo:productId>1</vo:productId>" +
+				"</intf:UserVo>" +
+				"<intf:ArrayOfBillReqVo>" +
+				"<vo:BillReqVo>" +
+				"<vo:channelType>1</vo:channelType>" +
+				"<vo:beginDate></vo:beginDate>" +
+				"<vo:endDate></vo:endDate>" +
+				"<vo:planId></vo:planId>" +
+				"<vo:params></vo:params>" +
+				"<vo:pushUrl></vo:pushUrl>" +
+				"<vo:createStaff></vo:createStaff>" +
+				"<vo:beginHour></vo:beginHour>" +
+				"<vo:endHour></vo:endHour>" +
+				"<vo:latnId>"+ConstantV.latnId+"</vo:latnId>" +
+				"<vo:productType></vo:productType>" +
+				"<vo:toTel>"+phone+"</vo:toTel>" +
+				"<vo:flowCode>"+ConstantV.sysCode+ UUID.randomUUID().toString(true) +"</vo:flowCode>" +
+				"<vo:sentContent>"+msg+"</vo:sentContent>" +
+				"<vo:createDespart></vo:createDespart>" +
+				"<vo:businessId>"+ConstantV.businessId+"</vo:businessId>" +
+				"<vo:sentType></vo:sentType>" +
+				"</vo:BillReqVo>" +
+				"</intf:ArrayOfBillReqVo>" +
+				"</intf:BillInfo></soapenv:Body></soapenv:Envelope>";
+
 		Map head=new HashMap<>();
-		head.put("X-APP-ID",ConstantV.id);
-		head.put("X-APP-KEY",ConstantV.key);
 		head.put("Content-Type","text/xml");
-		log.info("head>>>>>"+head);
 		String body = HttpUtil.createPost(ConstantV.smsUrl).addHeaders(head).body(xml).execute().body();
 		log.info("body>>>>>>>>>>>>>>>>>>>>"+body);
 		return randomNumber;
 	}
+
 
 	public String auth(HttpServletRequest request, HttpServletResponse response) throws RuntimeException {
 		return "";

@@ -8,12 +8,11 @@ import java.util.Properties;
 public class ConstantV {
 
 	public static String smsUrl = "";
-	public static String account = "";
-	public static String password = "";
-	public static String tplInstId = "";
-	public static String sendPhone = "";
-	public static String id = "";
-	public static String key = "";
+	public static String userName = "";
+	public static String passWord = "";
+	public static String sysCode = "";
+	public static String latnId = "";
+	public static String businessId = "";
 	static{
 		Properties p = new Properties();
 		InputStream in;		
@@ -22,12 +21,11 @@ public class ConstantV {
 			p.load(in);	
 			// 获取本应用（业务应用自身）的资源编码（在信任服务资源系统中注册后取得）及身份认证服务地址
 			smsUrl = p.getProperty("smsUrl");
-			account = p.getProperty("account");
-			password = p.getProperty("password");
-			tplInstId = p.getProperty("tplInstId");
-			sendPhone = p.getProperty("sendPhone");
-			id = p.getProperty("X-APP-ID");
-			key = p.getProperty("X-APP-KEY");
+			userName = p.getProperty("userName");
+			passWord = p.getProperty("passWord");
+			sysCode = p.getProperty("sysCode");
+			latnId = p.getProperty("latnId");
+			businessId = p.getProperty("businessId");
 			in.close();
 		} catch (IOException e) {
 			e.printStackTrace();
