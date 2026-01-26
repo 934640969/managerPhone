@@ -3,13 +3,14 @@ package com.eetrust.sdms.clientinterface.manager.service.impl;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import cn.hutool.http.HttpRequest;
+import cn.hutool.core.lang.UUID;
 import cn.hutool.http.HttpUtil;
 import com.eetrust.sdms.clientinterface.manager.service.IClientManagerPhoneLoginService;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
+import org.apache.log4j.Logger;
 
 /***
  * 管理员的单点登录
@@ -20,10 +21,12 @@ import java.util.Random;
 
 public class ClientManagerPhoneLoginServiceImpl implements IClientManagerPhoneLoginService {
 
+	private static final Logger log = Logger.getLogger(ClientManagerPhoneLoginServiceImpl.class);
+
 	public String ticket(HttpServletRequest request, HttpServletResponse response) throws RuntimeException {
-		System.out.println("外置jar认证>>>>>>>>>>>>>>>>>>>>>");
-		String phone = request.getParameter("phone");
-		System.out.println("phone>>>>>>>"+phone);
+		log.info("宁夏电信后台短信认证>>>>>>>>>>>>>>>>>>>>>");
+		String phone = (String) request.getAttribute("phone");
+		log.info("phone>>>>>>>"+phone);
 		Random random = new Random();
 		StringBuilder sb = new StringBuilder();
 
@@ -33,18 +36,47 @@ public class ClientManagerPhoneLoginServiceImpl implements IClientManagerPhoneLo
 		}
 		// 生成的随机数
 		String randomNumber = sb.toString();
+		String msg="您好，宁夏电信商密文档安全登录验证码为：{"+randomNumber+"}，3分钟内有效！";
+		log.info("msg>>>>>>>>>>>>>>"+msg);
 
-		String url=ConstantV.smsUrl+"smsmsg/integratedmsg/sms/sendtempletmsg";
-		Map map=new HashMap<String,String>();
-		map.put("msg",randomNumber);
-		map.put("mobiles",phone);
-		map.put("templateId",ConstantV.templateId);
-		System.out.println("map>>>>>"+map);
-		HttpRequest post = HttpUtil.createPost(url);
-		post.header("X-ACCESS-KEY",ConstantV.accessKey);
-		post.form(map);
-		String body = post.execute().body();
-		System.out.println("body>>>>>>>>"+body);
+		String xml="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:intf=\"http://intf.smpin.tydic.com\" " +
+				"xmlns:vo=\"http://vo.intf.smpin.tydic.com\">" +
+				"<soapenv:Header/>" +
+				"<soapenv:Body>" +
+				"<intf:BillInfo>" +
+				"<intf:UserVo>" +
+				"<vo:userName>"+ConstantV.userName+"</vo:userName>" +
+				"<vo:passWord>"+ConstantV.passWord+"</vo:passWord>" +
+				"<vo:sysCode>"+ConstantV.sysCode+"</vo:sysCode>" +
+				"<vo:productId>1</vo:productId>" +
+				"</intf:UserVo>" +
+				"<intf:ArrayOfBillReqVo>" +
+				"<vo:BillReqVo>" +
+				"<vo:channelType>1</vo:channelType>" +
+				"<vo:beginDate></vo:beginDate>" +
+				"<vo:endDate></vo:endDate>" +
+				"<vo:planId></vo:planId>" +
+				"<vo:params></vo:params>" +
+				"<vo:pushUrl></vo:pushUrl>" +
+				"<vo:createStaff></vo:createStaff>" +
+				"<vo:beginHour></vo:beginHour>" +
+				"<vo:endHour></vo:endHour>" +
+				"<vo:latnId>"+ConstantV.latnId+"</vo:latnId>" +
+				"<vo:productType></vo:productType>" +
+				"<vo:toTel>"+phone+"</vo:toTel>" +
+				"<vo:flowCode>"+ConstantV.sysCode+ UUID.randomUUID().toString(true) +"</vo:flowCode>" +
+				"<vo:sentContent>"+msg+"</vo:sentContent>" +
+				"<vo:createDespart></vo:createDespart>" +
+				"<vo:businessId>"+ConstantV.businessId+"</vo:businessId>" +
+				"<vo:sentType></vo:sentType>" +
+				"</vo:BillReqVo>" +
+				"</intf:ArrayOfBillReqVo>" +
+				"</intf:BillInfo></soapenv:Body></soapenv:Envelope>";
+
+		Map head=new HashMap<>();
+		head.put("Content-Type","text/xml");
+		String body = HttpUtil.createPost(ConstantV.smsUrl).addHeaders(head).body(xml).execute().body();
+		log.info("body>>>>>>>>>>>>>>>>>>>>"+body);
 		return randomNumber;
 	}
 
