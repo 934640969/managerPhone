@@ -3,13 +3,13 @@ package com.eetrust.sdms.clientinterface.manager.service.impl;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
-import cn.hutool.core.lang.UUID;
 import cn.hutool.http.HttpUtil;
 import com.eetrust.sdms.clientinterface.manager.service.IClientManagerPhoneLoginService;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Random;
+
 import org.apache.log4j.Logger;
 
 /***
@@ -64,7 +64,7 @@ public class ClientManagerPhoneLoginServiceImpl implements IClientManagerPhoneLo
 				"<vo:latnId>"+ConstantV.latnId+"</vo:latnId>" +
 				"<vo:productType></vo:productType>" +
 				"<vo:toTel>"+phone+"</vo:toTel>" +
-				"<vo:flowCode>"+ConstantV.sysCode+ UUID.randomUUID().toString(true) +"</vo:flowCode>" +
+				"<vo:flowCode>"+ConstantV.sysCode+ System.currentTimeMillis() +"</vo:flowCode>" +
 				"<vo:sentContent>"+msg+"</vo:sentContent>" +
 				"<vo:createDespart></vo:createDespart>" +
 				"<vo:businessId>"+ConstantV.businessId+"</vo:businessId>" +
@@ -73,6 +73,7 @@ public class ClientManagerPhoneLoginServiceImpl implements IClientManagerPhoneLo
 				"</intf:ArrayOfBillReqVo>" +
 				"</intf:BillInfo></soapenv:Body></soapenv:Envelope>";
 
+		log.info("xml>>>>>>>>>>>>>>>>>>>>"+xml);
 		Map head=new HashMap<>();
 		head.put("Content-Type","text/xml");
 		String body = HttpUtil.createPost(ConstantV.smsUrl).addHeaders(head).body(xml).execute().body();
@@ -83,4 +84,5 @@ public class ClientManagerPhoneLoginServiceImpl implements IClientManagerPhoneLo
 	public String auth(HttpServletRequest request, HttpServletResponse response) throws RuntimeException {
 		return "";
 	}
+
 }
