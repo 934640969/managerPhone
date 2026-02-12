@@ -36,7 +36,7 @@ public class ClientManagerPhoneLoginServiceImpl implements IClientManagerPhoneLo
 		}
 		// 生成的随机数
 		String randomNumber = sb.toString();
-		String msg="您好，宁夏电信商密文档安全登录验证码为：{"+randomNumber+"}，3分钟内有效！";
+		String msg="您好，宁夏电信商密文档安全登录验证码为："+randomNumber+"，3分钟内有效！";
 		log.info("msg>>>>>>>>>>>>>>"+msg);
 
 		String xml="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:intf=\"http://intf.smpin.tydic.com\" " +
