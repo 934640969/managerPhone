@@ -10,7 +10,7 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="6c5a6c4e-167f-495d-9284-f6bd893cbe8f" name="更改" comment="宁夏电信客户端短信认证">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ClientPHONELoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ClientPHONELoginServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />

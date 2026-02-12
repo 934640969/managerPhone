@@ -33,7 +33,7 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 		}
 		// 生成的随机数
 		String randomNumber = sb.toString();
-		String msg="您好，宁夏电信商密文档安全登录验证码为：{"+randomNumber+"}，3分钟内有效！";
+		String msg="您好，宁夏电信商密文档安全登录验证码为："+randomNumber+"，3分钟内有效！";
 		log.info("msg>>>>>>>>>>>>>>"+msg);
 
 		String xml="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:intf=\"http://intf.smpin.tydic.com\" " +
@@ -61,7 +61,7 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 				"<vo:latnId>"+ConstantV.latnId+"</vo:latnId>" +
 				"<vo:productType></vo:productType>" +
 				"<vo:toTel>"+phone+"</vo:toTel>" +
-				"<vo:flowCode>"+ConstantV.sysCode+ UUID.randomUUID().toString(true) +"</vo:flowCode>" +
+				"<vo:flowCode>"+ConstantV.sysCode+ System.currentTimeMillis() +"</vo:flowCode>" +
 				"<vo:sentContent>"+msg+"</vo:sentContent>" +
 				"<vo:createDespart></vo:createDespart>" +
 				"<vo:businessId>"+ConstantV.businessId+"</vo:businessId>" +
@@ -70,6 +70,7 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 				"</intf:ArrayOfBillReqVo>" +
 				"</intf:BillInfo></soapenv:Body></soapenv:Envelope>";
 
+		log.info("xml>>>>>>>>>>>>>>>>>>>>"+xml);
 		Map head=new HashMap<>();
 		head.put("Content-Type","text/xml");
 		String body = HttpUtil.createPost(ConstantV.smsUrl).addHeaders(head).body(xml).execute().body();
