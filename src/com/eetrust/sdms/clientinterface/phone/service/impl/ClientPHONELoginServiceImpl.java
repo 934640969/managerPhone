@@ -22,7 +22,7 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 
 	public String ticket(HttpServletRequest request, HttpServletResponse response) throws RuntimeException {
 		log.info("宁夏电信客户端短信认证>>>>>>>>>>>>>>>>>>>>>");
-		String phone = (String) request.getAttribute("loginName");
+		String phone = (String) request.getAttribute("phone");
 		log.info("phone>>>>>>>"+phone);
 		Random random = new Random();
 		StringBuilder sb = new StringBuilder();
