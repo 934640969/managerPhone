@@ -9,9 +9,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c5a6c4e-167f-495d-9284-f6bd893cbe8f" name="更改" comment="宁夏电信后台短信认证">
+    <list default="true" id="6c5a6c4e-167f-495d-9284-f6bd893cbe8f" name="更改" comment="调整短信模版">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/manager/service/impl/ClientManagerPhoneLoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/manager/service/impl/ClientManagerPhoneLoginServiceImpl.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -290,7 +289,15 @@
       <option name="project" value="LOCAL" />
       <updated>1769392079096</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="调整短信模版">
+      <option name="closed" value="true" />
+      <created>1770879580856</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1770879580856</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -322,6 +329,7 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="商密定制包初始版" />
     <MESSAGE value="宁夏电信后台短信认证" />
-    <option name="LAST_COMMIT_MESSAGE" value="宁夏电信后台短信认证" />
+    <MESSAGE value="调整短信模版" />
+    <option name="LAST_COMMIT_MESSAGE" value="调整短信模版" />
   </component>
 </project>
