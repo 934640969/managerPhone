@@ -9,9 +9,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="6c5a6c4e-167f-495d-9284-f6bd893cbe8f" name="更改" comment="调整短信模版">
+    <list default="true" id="6c5a6c4e-167f-495d-9284-f6bd893cbe8f" name="更改" comment="调整phone获取参数">
+      <change afterPath="$PROJECT_DIR$/lib/fastjson-1.2.83.jar" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/auth.properties" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ClientPHONELoginServiceImpl.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ClientPHONELoginServiceImpl.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/impl/ConstantV.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/com/eetrust/sdms/clientinterface/phone/service/ssoLogin.properties" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,7 +32,7 @@
   <component name="Git.Settings">
     <option name="RECENT_BRANCH_BY_REPOSITORY">
       <map>
-        <entry key="$PROJECT_DIR$" value="后台-宁夏电信短信登录" />
+        <entry key="$PROJECT_DIR$" value="客户端-宁夏电信短信认证" />
       </map>
     </option>
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
@@ -43,12 +47,12 @@
               <option name="branches">
                 <list>
                   <RecentBranch>
-                    <option name="branchName" value="客户端-新疆电信短信验证码" />
-                    <option name="lastUsedInstant" value="1721358954" />
+                    <option name="branchName" value="客户端-西藏电信短信认证" />
+                    <option name="lastUsedInstant" value="1772264934" />
                   </RecentBranch>
                   <RecentBranch>
-                    <option name="branchName" value="master" />
-                    <option name="lastUsedInstant" value="1718181674" />
+                    <option name="branchName" value="客户端-新疆电信短信验证码" />
+                    <option name="lastUsedInstant" value="1721358954" />
                   </RecentBranch>
                 </list>
               </option>
@@ -81,7 +85,7 @@
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
     &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;D:/place/managerPhone/src/com/eetrust/sdms/clientinterface/phone/service/impl&quot;,
+    &quot;last_opened_file_path&quot;: &quot;D:/place/商密短信认证/managerPhone/lib&quot;,
     &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
     &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
     &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
@@ -96,11 +100,11 @@
 }</component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
+      <recent name="D:\place\商密短信认证\managerPhone\lib" />
+      <recent name="D:\place\商密短信认证\managerPhone\src\com\eetrust\sdms\clientinterface\phone\service" />
       <recent name="D:\place\managerPhone\src\com\eetrust\sdms\clientinterface\phone\service\impl" />
       <recent name="D:\place\managerPhone\lib" />
       <recent name="D:\place\managerPhone\src\com\eetrust\sdms\clientinterface\phone\service" />
-      <recent name="D:\place\managerPhone\src\com\eetrust\sdms\clientinterface\manager\service" />
-      <recent name="D:\place\managerPhone\src\com\eetrust\sdms\clientinterface\manager\service\impl" />
     </key>
     <key name="MoveFile.RECENT_KEYS">
       <recent name="D:\IdeaProjects\managerSSO\lib1" />
@@ -229,6 +233,10 @@
       <workItem from="1721273345217" duration="8216000" />
       <workItem from="1769045078984" duration="4042000" />
       <workItem from="1769067614398" duration="663000" />
+      <workItem from="1772088704916" duration="1426000" />
+      <workItem from="1772248274726" duration="1778000" />
+      <workItem from="1772264901949" duration="1767000" />
+      <workItem from="1772417270426" duration="3701000" />
     </task>
     <task id="LOCAL-00001" summary="商密定制包初始版">
       <option name="closed" value="true" />
@@ -278,7 +286,15 @@
       <option name="project" value="LOCAL" />
       <updated>1769049162575</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="调整phone获取参数">
+      <option name="closed" value="true" />
+      <created>1772003897894</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1772003897894</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -295,7 +311,7 @@
                   <entry key="branch">
                     <value>
                       <list>
-                        <option value="客户端-宁夏电信短信认证" />
+                        <option value="客户端-西藏电信短信认证" />
                       </list>
                     </value>
                   </entry>
@@ -311,6 +327,7 @@
     <MESSAGE value="商密定制包初始版" />
     <MESSAGE value="新疆电信短信验证码" />
     <MESSAGE value="宁夏电信客户端短信认证" />
-    <option name="LAST_COMMIT_MESSAGE" value="宁夏电信客户端短信认证" />
+    <MESSAGE value="调整phone获取参数" />
+    <option name="LAST_COMMIT_MESSAGE" value="调整phone获取参数" />
   </component>
 </project>
