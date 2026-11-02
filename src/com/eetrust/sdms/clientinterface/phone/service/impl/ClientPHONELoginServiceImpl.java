@@ -1,7 +1,7 @@
 package com.eetrust.sdms.clientinterface.phone.service.impl;
 
-import cn.hutool.core.lang.UUID;
 import cn.hutool.http.HttpUtil;
+import cn.hutool.json.JSONObject;
 import com.eetrust.sdms.clientinterface.phone.service.IClientPHONELoginService;
 
 import javax.servlet.http.HttpServletRequest;
@@ -33,9 +33,11 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 		}
 		// 生成的随机数
 		String randomNumber = sb.toString();
-		String msg="您好，宁夏电信商密文档安全登录验证码为："+randomNumber+"，3分钟内有效！";
-		log.info("msg>>>>>>>>>>>>>>"+msg);
-
+	//	String msg="您好，宁夏电信商密文档安全登录验证码为："+randomNumber+"，3分钟内有效！";
+	//	log.info("msg>>>>>>>>>>>>>>"+msg);
+		JSONObject  json = new JSONObject();
+		json.set("Integral1", randomNumber);
+		log.info("Integral1>>>>>>>>>>>>>>"+ json);
 		String xml="<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:intf=\"http://intf.smpin.tydic.com\" " +
 				"xmlns:vo=\"http://vo.intf.smpin.tydic.com\">" +
 				"<soapenv:Header/>" +
@@ -53,7 +55,7 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 				"<vo:beginDate></vo:beginDate>" +
 				"<vo:endDate></vo:endDate>" +
 				"<vo:planId></vo:planId>" +
-				"<vo:params></vo:params>" +
+				"<vo:params>"+ json +"</vo:params>" +
 				"<vo:pushUrl></vo:pushUrl>" +
 				"<vo:createStaff></vo:createStaff>" +
 				"<vo:beginHour></vo:beginHour>" +
@@ -62,7 +64,7 @@ public class ClientPHONELoginServiceImpl implements IClientPHONELoginService {
 				"<vo:productType></vo:productType>" +
 				"<vo:toTel>"+phone+"</vo:toTel>" +
 				"<vo:flowCode>"+ConstantV.sysCode+ System.currentTimeMillis() +"</vo:flowCode>" +
-				"<vo:sentContent>"+msg+"</vo:sentContent>" +
+				"<vo:sentContent></vo:sentContent>" +
 				"<vo:createDespart></vo:createDespart>" +
 				"<vo:businessId>"+ConstantV.businessId+"</vo:businessId>" +
 				"<vo:sentType></vo:sentType>" +
